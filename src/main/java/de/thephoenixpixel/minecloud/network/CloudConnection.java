@@ -292,6 +292,7 @@ public class CloudConnection extends WebSocketClient {
         UUID requestId = UUID.randomUUID();
 
         requests.put(requestId, future);
+        future.orTimeout(5, TimeUnit.SECONDS).whenComplete((r, e) -> requests.remove(requestId));
 
         try {
             OutgoingMessage msg = new OutgoingMessage(requestId, type, cloud.getServiceConfig().id(), data);
